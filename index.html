@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff7e9">
+<title>English Adventure — Apprendre en s'amusant</title>
+<style>
+:root{--ink:#26334a;--cream:#fff8ec;--paper:#fffdf8;--coral:#ff806e;--blue:#8bd5e8;--yellow:#ffd66e;--green:#a8d9a0;--purple:#c7b6ef}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;line-height:1.55}
+header{padding:22px max(20px,calc((100% - 1080px)/2));background:#fff1d8;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.logo{font-size:1.35rem;font-weight:900}nav{display:flex;gap:16px;flex-wrap:wrap}a{color:inherit;font-weight:800;text-decoration:none}a:hover{text-decoration:underline}
+main{max-width:1080px;margin:auto;padding:24px 18px 70px}.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:center;padding:34px 0}.hero h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.04;margin:0 0 14px}.hero p{font-size:1.15rem;max-width:560px}.art{background:#dff5f6;border-radius:38px;min-height:240px;display:grid;place-items:center;font-size:7rem;box-shadow:inset 0 -12px #bde8e9}
+.btn{display:inline-block;background:var(--coral);padding:12px 18px;border-radius:16px;color:#fff;font-weight:900;border:0;cursor:pointer;font:inherit}.btn.secondary{background:var(--ink)}.progressbox,.panel{background:var(--paper);border:2px solid #f0e5d2;border-radius:24px;padding:20px;margin:18px 0}.bar{height:14px;background:#eee8df;border-radius:20px;overflow:hidden}.bar span{display:block;height:100%;width:0;background:#8acb91;transition:width .2s}.lesson-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:15px}.lesson{background:var(--paper);border:2px solid #f0e5d2;border-radius:22px;padding:18px}.emoji{font-size:2.8rem}.lesson h3{margin:4px 0}.words{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.word{background:#fff0c7;padding:7px 10px;border-radius:12px;font-weight:800}.task{background:#edf8ed;padding:12px;border-radius:14px;margin:12px 0}.lesson label{display:flex;gap:9px;align-items:flex-start;font-weight:800}.lesson input{width:20px;height:20px;accent-color:#58a96c}section{scroll-margin-top:20px}h2{font-size:2rem}.footer{text-align:center;padding:25px;color:#68738a}.tip{background:#eaf6ff;border-radius:16px;padding:14px}.quiz button{margin:5px}.quiz-result{font-weight:900;min-height:28px}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.art{min-height:170px;font-size:5rem}header{align-items:flex-start}}
+</style></head>
+<body>
+<header><div class="logo">🚀 English Adventure</div><nav><a href="#lessons">Leçons</a><a href="#quiz">Mini-jeu</a><a href="carnet.html">📘 Carnet à télécharger</a></nav></header>
+<main>
+<section class="hero"><div><p>🌈 LE PETIT CLUB D'ANGLAIS</p><h1>English is an adventure!</h1><p>Découvre tes premiers mots anglais avec des images, des jeux et de petites missions. On apprend doucement, un mot après l'autre.</p><a class="btn" href="#lessons">Commencer l'aventure →</a></div><div class="art" aria-label="fusée dessinée">🚀🌟</div></section>
+<section class="progressbox"><h2>🏅 Mon parcours</h2><p id="progressText">0 leçon terminée sur 8</p><div class="bar"><span id="progressBar"></span></div><p class="tip">Astuce : coche une leçon quand tu as appris les mots et fait la mission. Ta progression reste enregistrée sur cet appareil.</p></section>
+<section id="lessons"><h2>📚 Les 8 petites leçons</h2><div class="lesson-grid" id="lessonGrid"></div></section>
+<section class="panel quiz" id="quiz"><h2>🎯 Le mini-jeu</h2><p id="question">Comment dit-on « chat » en anglais ?</p><div id="answers"><button class="btn secondary" data-answer="dog">Dog</button><button class="btn secondary" data-answer="cat">Cat</button><button class="btn secondary" data-answer="bird">Bird</button></div><p class="quiz-result" id="quizResult" aria-live="polite"></p><button class="btn" id="nextQuestion">Question suivante</button></section>
+<section class="panel"><h2>📘 Ton carnet d'aventure</h2><p>Tu peux ouvrir le carnet séparé, le télécharger en HTML ou l'imprimer en PDF depuis ton navigateur.</p><a class="btn" href="carnet.html">Ouvrir le carnet →</a></section>
+</main><div class="footer">Fait pour apprendre avec curiosité • English Adventure ✨</div>
+<script>
+const lessons=[
+{title:"Hello!",icon:"👋",words:[["Hello","Bonjour"],["Goodbye","Au revoir"],["Please","S'il te plaît"],["Thank you","Merci"]],task:"Dis « Hello! » puis « Thank you! » à voix haute.",phrase:"Hello, my friend!"},
+{title:"My colours",icon:"🎨",words:[["Red","Rouge"],["Blue","Bleu"],["Yellow","Jaune"],["Green","Vert"]],task:"Trouve autour de toi un objet red, blue ou green.",phrase:"The sun is yellow."},
+{title:"Numbers",icon:"🔢",words:[["One","Un"],["Two","Deux"],["Three","Trois"],["Four","Quatre"],["Five","Cinq"]],task:"Compte de one à five avec tes doigts.",phrase:"I see three stars."},
+{title:"Animals",icon:"🐱",words:[["Cat","Chat"],["Dog","Chien"],["Bird","Oiseau"],["Fish","Poisson"]],task:"Imite un animal et prononce son nom anglais.",phrase:"I see a cat."},
+{title:"My family",icon:"👨‍👩‍👧",words:[["Mother","Maman"],["Father","Papa"],["Sister","Sœur"],["Brother","Frère"]],task:"Montre un dessin de ta famille et dis un mot anglais.",phrase:"This is my family."},
+{title:"Food time",icon:"🍎",words:[["Apple","Pomme"],["Bread","Pain"],["Milk","Lait"],["Water","Eau"]],task:"Dessine ton aliment préféré et écris son nom anglais.",phrase:"I like apples."},
+{title:"At school",icon:"🎒",words:[["Book","Livre"],["Pen","Stylo"],["Bag","Sac"],["Desk","Bureau"]],task:"Montre un book et un pen dans ta classe ou à la maison.",phrase:"This is my book."},
+{title:"How do you feel?",icon:"😊",words:[["Happy","Content"],["Sad","Triste"],["Tired","Fatigué"],["Good","Bien"]],task:"Choisis le mot qui décrit ton humeur aujourd'hui.",phrase:"I am happy."}
+];
+const grid=document.getElementById('lessonGrid');
+lessons.forEach((l,i)=>{const card=document.createElement('article');card.className='lesson';card.innerHTML='<div class="emoji">'+l.icon+'</div><small>MISSION '+(i+1)+'</small><h3>'+l.title+'</h3><div class="words">'+l.words.map(w=>'<span class="word">'+w[0]+' · '+w[1]+'</span>').join('')+'</div><div class="task"><b>⭐ Ma mission</b><br>'+l.task+'<br><i>'+l.phrase+'</i></div><label><input type="checkbox" data-lesson="'+i+'"> J’ai terminé cette leçon !</label>';grid.appendChild(card)});
+const boxes=[...document.querySelectorAll('[data-lesson]')];boxes.forEach(b=>{b.checked=localStorage.getItem('ea-'+b.dataset.lesson)==='1';b.addEventListener('change',()=>{localStorage.setItem('ea-'+b.dataset.lesson,b.checked?'1':'0');update()})});
+function update(){const n=boxes.filter(b=>b.checked).length;document.getElementById('progressText').textContent=n+' leçon(s) terminée(s) sur 8';document.getElementById('progressBar').style.width=(n/8*100)+'%'}update();
+const qs=[['Comment dit-on « chat » ?',['Dog','Cat','Bird'],'Cat'],['Que veut dire « blue » ?',['Rouge','Bleu','Vert'],'Bleu'],['Comment dit-on « merci » ?',['Please','Hello','Thank you'],'Thank you'],['Que veut dire « book » ?',['Livre','Sac','Stylo'],'Livre'],['Comment dit-on « pomme » ?',['Milk','Apple','Water'],'Apple']];
+let qi=0;function showQ(){document.getElementById('question').textContent=qs[qi][0];document.getElementById('answers').innerHTML=qs[qi][1].map(a=>'<button class="btn secondary" data-answer="'+a+'">'+a+'</button>').join('');document.getElementById('quizResult').textContent='';document.querySelectorAll('[data-answer]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('quizResult').textContent=b.dataset.answer===qs[qi][2]?'🎉 Bravo ! Bonne réponse.':'Essaie encore ! Relis les mots de la leçon.'}))}document.getElementById('nextQuestion').onclick=()=>{qi=(qi+1)%qs.length;showQ()};showQ();
+</script></body></html>
